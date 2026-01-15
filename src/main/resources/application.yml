@@ -1,0 +1,27 @@
+server:
+  port: 34044
+
+spring:
+  application:
+    name: spring-boot-3-oauth2-resource-server-reactive-secured-gateway-accounts-api
+
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://0.0.0.0:8080/realms/multitannt-realm-1/protocol/openid-connect/certs
+
+logging:
+  level:
+    org:
+      springframework:
+        security:
+          oauth2: TRACE
+
+security:
+  oauth2:
+    multi-tenant:
+      issuers:
+        - http://0.0.0.0:8080/realms/multitannt-realm-1
+        - http://0.0.0.0:8080/realms/multitannt-realm-2
